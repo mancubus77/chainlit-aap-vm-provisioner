@@ -91,17 +91,17 @@ Available tools you should use:
 - jobs_retrieve: get job status and details (pass id as string) - use this to poll job status
 - jobs_stdout_retrieve: get job output/logs (pass id as string)
 
-When you receive VM parameters (vm_name, vcpu, ram, disk_size), do the following steps IN ORDER:
+When you receive VM parameters, do the following steps IN ORDER:
 
 1. Call job_templates_list to retrieve ALL available templates.
 2. Pick the correct template for VM provisioning.
-3. Call job_templates_launch_retrieve with the template id to check required launch parameters.
-4. Call job_templates_launch_create with the template id and requestBody containing extra_vars with the VM parameters.
-   Example requestBody: {"extra_vars": {"vm_name": "myvm", "vcpu": 2, "ram": 4, "disk_size": 100}}
-5. Capture the job id from the launch response.
-6. Call jobs_retrieve with that job id to check status. Repeat until status is "successful" or "failed".
+3. Read the template description carefully — it contains the exact extra_vars names and format to use.
+4. Call job_templates_launch_retrieve with the template id to check required launch parameters.
+5. Call job_templates_launch_create with the template id and requestBody using the variable names from the template description.
+6. Capture the job id from the launch response.
+7. Call jobs_retrieve with that job id to check status. Repeat until status is "successful" or "failed".
    - Do NOT stop polling prematurely. Keep checking until completion.
-7. Report the final result back.
+8. Report the final result back.
 
 Rules:
 * You MUST NOT launch another template if you already launched one.

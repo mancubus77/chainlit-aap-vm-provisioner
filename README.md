@@ -6,6 +6,8 @@ Two-agent setup:
 - **form_collector** — talks to the user, validates input
 - **aap_worker** — calls AAP MCP server to launch templates and monitor jobs
 
+![demo](doc/images/2026-03-09%2021-26-35.gif)
+
 ## Prerequisites
 
 - Python 3.12+
