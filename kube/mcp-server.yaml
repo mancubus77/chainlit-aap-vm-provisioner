@@ -1,0 +1,15 @@
+apiVersion: mcpserver.ansible.com/v1alpha1
+kind: AnsibleMCPServer
+metadata:
+  name: example
+  namespace: aap
+spec:
+  allow_write_operations: true
+  api:
+    replicas: 1
+  image_pull_policy: IfNotPresent
+  ingress_type: none
+  no_log: true
+  public_base_url: 'http://aap.aap.svc.cluster.local'
+  service_type: ClusterIP
+  set_self_labels: true

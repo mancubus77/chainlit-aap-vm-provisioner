@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aap-chat-secret
+  namespace: aap
+type: Opaque
+stringData:
+  GOOGLE_API_KEY: "changeme"
+  GEMINI_MODEL: "gemini-2.5-pro"
+  MCP_SERVER_URL: "https://example-aap.apps.compact.lab.apac-telco.net/mcp"
+  MCPTOKEN: "changeme"
+  VERIFY_TLS: "false"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aap-chat
+  namespace: aap
+  labels:
+    app: aap-chat
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aap-chat
+  template:
+    metadata:
+      labels:
+        app: aap-chat
+    spec:
+      containers:
+        - name: aap-chat
+          image: quay.io/mancubus77/aap-vm-prov-chat
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: aap-chat-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aap-chat
+  namespace: aap
+spec:
+  selector:
+    app: aap-chat
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: aap-chat
+  namespace: aap
+spec:
+  to:
+    kind: Service
+    name: aap-chat
+  port:
+    targetPort: 8000
+  tls:
+    termination: edge
